@@ -1,0 +1,5 @@
+[build]
+buildCommand = "npm ci --prefix frontend --include=dev && npm run build --prefix frontend"
+
+[deploy]
+startCommand = "npm ci --prefix backend && node backend/src/server.js"
