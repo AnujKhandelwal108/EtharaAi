@@ -33,9 +33,9 @@ app.use("/api/tasks", taskRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/users", userRoutes);
 
-// Serve frontend for all other routes (SPA fallback)
+// Serve frontend for all other routes (SPA fallback) - use regex for Express 5.x compatibility
 if (process.env.NODE_ENV === "production") {
-  app.get("*", (req, res) => {
+  app.get(/.*/i, (req, res) => {
     res.sendFile(path.join(__dirname, "../../frontend/dist/index.html"));
   });
 }
